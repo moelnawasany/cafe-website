@@ -51,8 +51,12 @@
 
 <section class="wrap" id="gallery">
   <h2>المكان</h2>
-  <div class="gallery">
-    <div class="g g1">الصالة</div><div class="g g2">البار</div><div class="g g3">الأوت دور</div><div class="g g4">ركن المذاكرة</div>
+  <p class="hint">اختار المكان اللي يريحك، وهيتحط تلقائي في نموذج الحجز.</p>
+  <div class="gallery" id="gallery" role="radiogroup" aria-label="اختيار المكان">
+    <button type="button" class="g g1 active" data-place="الصالة" role="radio" aria-checked="true">الصالة</button>
+    <button type="button" class="g g2" data-place="البار" role="radio" aria-checked="false">البار</button>
+    <button type="button" class="g g3" data-place="الأوت دور" role="radio" aria-checked="false">الأوت دور</button>
+    <button type="button" class="g g4" data-place="ركن المذاكرة" role="radio" aria-checked="false">ركن المذاكرة</button>
   </div>
 </section>
 
@@ -70,6 +74,9 @@
         <label>التاريخ<input type="date" name="date" required></label>
         <label>الساعة<input type="time" name="time" required min="08:00" max="23:30"></label>
       </div>
+      <label>المكان
+        <select name="place"><option>الصالة</option><option>البار</option><option>الأوت دور</option><option>ركن المذاكرة</option></select>
+      </label>
       <label>عدد الأفراد
         <select name="people"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select>
       </label>
