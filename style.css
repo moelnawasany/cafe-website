@@ -66,3 +66,5 @@ footer{padding:22px 0;text-align:center;color:var(--muted);font-size:.9rem}
  nav.open{display:flex}nav a{margin:8px 0}
  .book__in{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr;gap:10px}.g{height:150px;font-size:1rem}.grid{grid-template-columns:1fr 1fr;gap:12px}.item{padding:16px 14px}
 }
+.book__in>*,.row>*,label{min-width:0}
+input,select{width:100%;min-width:0}
