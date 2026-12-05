@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كافيه ريحة البن | موقع كافيه</title>
+<meta name="description" content="موقع تعريفي لكافيه مع منيو تفاعلي ونموذج حجز طاولة.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a href="#top" class="logo">☕ ريحة البن</a>
+    <button class="burger" id="burger" aria-label="القائمة">☰</button>
+    <nav id="menuNav">
+      <a href="#about">عنّا</a><a href="#menu">المنيو</a><a href="#gallery">المكان</a><a href="#book" class="btn btn--sm">احجز طاولة</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero__in">
+    <p class="tag">محمصة وكافيه · القاهرة</p>
+    <h1>قهوة مظبوطة، وقعدة تستاهل</h1>
+    <p class="lead">بن محمّص طازة كل يوم، وحلويات متعملة في المكان. تعالى اشرب فنجانك على مهلك.</p>
+    <div class="hero__cta"><a href="#menu" class="btn">شوف المنيو</a><a href="#book" class="btn btn--ghost">احجز طاولة</a></div>
+  </div>
+</section>
+
+<section class="wrap about" id="about">
+  <h2>عنّا</h2>
+  <div class="cards">
+    <article><span>🌱</span><h3>بن مختار بعناية</h3><p>بنختار الحبوب من مزارع معروفة ونحمصها على دفعات صغيرة عشان الطعم يفضل ثابت.</p></article>
+    <article><span>🥐</span><h3>حلويات يومية</h3><p>كروسون وكيك وكوكيز بتتخبز كل صبح، وبتخلص بسرعة.</p></article>
+    <article><span>📶</span><h3>مكان للشغل والذاكرة</h3><p>واي فاي سريع ومقاعد مريحة وفيه أماكن هادية للمذاكرة.</p></article>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <h2>المنيو</h2>
+    <div class="filters" id="filters" role="tablist">
+      <button class="chip active" data-cat="all">الكل</button>
+      <button class="chip" data-cat="hot">مشروبات ساخنة</button>
+      <button class="chip" data-cat="cold">مشروبات باردة</button>
+      <button class="chip" data-cat="sweet">حلويات</button>
+    </div>
+    <div class="grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<section class="wrap" id="gallery">
+  <h2>المكان</h2>
+  <div class="gallery">
+    <div class="g g1">الصالة</div><div class="g g2">البار</div><div class="g g3">الأوت دور</div><div class="g g4">ركن المذاكرة</div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap book__in">
+    <div>
+      <h2>احجز طاولة</h2>
+      <p>املا البيانات وهنأكد معاك على الرقم. الحجز بيتحفظ لمدة ١٥ دقيقة بعد الميعاد.</p>
+      <p class="hours">مواعيد العمل: يوميًا من ٨ صباحًا لـ ١٢ بالليل</p>
+    </div>
+    <form id="bookForm" novalidate>
+      <label>الاسم<input name="name" required minlength="3" placeholder="اسمك"></label>
+      <label>رقم الموبايل<input name="phone" required inputmode="tel" placeholder="01xxxxxxxxx"></label>
+      <div class="row">
+        <label>التاريخ<input type="date" name="date" required></label>
+        <label>الساعة<input type="time" name="time" required min="08:00" max="23:30"></label>
+      </div>
+      <label>عدد الأفراد
+        <select name="people"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select>
+      </label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit">تأكيد الحجز</button>
+    </form>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status"></div>
+<footer><div class="wrap">© 2026 كافيه ريحة البن · موقع تجريبي لأغراض العرض</div></footer>
+<script src="script.js"></script>
+</body>
+</html>
