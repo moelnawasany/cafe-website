@@ -45,8 +45,24 @@ form.addEventListener("submit", e => {
   err.textContent = msg;
   if (msg) return;
   const bookings = JSON.parse(localStorage.getItem("bookings") || "[]");
-  bookings.push({ name: form.name.value.trim(), phone, date: form.date.value, time: form.time.value, people: form.people.value });
+  bookings.push({ name: form.name.value.trim(), phone, date: form.date.value, time: form.time.value, people: form.people.value, place: form.place.value });
   localStorage.setItem("bookings", JSON.stringify(bookings));
-  showToast(`تم حجز طاولة لـ ${form.people.value} أفراد يوم ${form.date.value} الساعة ${form.time.value}`);
-  form.reset();
+  showToast(`تم حجز طاولة (${form.place.value}) لـ ${form.people.value} أفراد يوم ${form.date.value} الساعة ${form.time.value}`);
+  form.reset(); setPlace("الصالة");
 });
+
+// place selection: gallery tiles <-> form select
+const placeSel = form.place;
+function setPlace(p) {
+  document.querySelectorAll(".g").forEach(b => {
+    const on = b.dataset.place === p;
+    b.classList.toggle("active", on); b.setAttribute("aria-checked", on);
+  });
+  placeSel.value = p;
+}
+document.getElementById("gallery").addEventListener("click", e => {
+  const b = e.target.closest(".g"); if (!b) return;
+  setPlace(b.dataset.place);
+  showToast(`اخترت: ${b.dataset.place}`);
+});
+placeSel.addEventListener("change", () => setPlace(placeSel.value));
