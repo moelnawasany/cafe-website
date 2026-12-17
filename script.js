@@ -44,7 +44,11 @@ form.addEventListener("submit", e => {
   else if (!form.time.value || form.time.value < "08:00" || form.time.value > "23:30") { msg = "الساعة لازم تبقى بين ٨ صباحًا و١١:٣٠ بالليل."; form.time.classList.add("bad"); }
   err.textContent = msg;
   if (msg) return;
-  const bookings = JSON.parse(localStorage.getItem("bookings") || "[]");
+  let bookings = [];
+  try {
+    const raw = JSON.parse(localStorage.getItem("bookings") || "[]");
+    if (Array.isArray(raw)) bookings = raw;
+  } catch { bookings = []; }
   bookings.push({ name: form.name.value.trim(), phone, date: form.date.value, time: form.time.value, people: form.people.value, place: form.place.value });
   localStorage.setItem("bookings", JSON.stringify(bookings));
   showToast(`تم حجز طاولة (${form.place.value}) لـ ${form.people.value} أفراد يوم ${form.date.value} الساعة ${form.time.value}`);
